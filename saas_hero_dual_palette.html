@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Flowly — Hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Primary — Mint */
+  --p:        #5DF8D8;
+  --p-dark:   #0ECBA3;
+  --p-deep:   #087a61;
+  --p-light:  #EDFDF9;
+  --p-mid:    #AAFAE9;
+  /* Secondary — Steel Blue */
+  --s:        #3B7597;
+  --s-dark:   #2C5A75;
+  --s-deep:   #1C3A4D;
+  --s-light:  #EBF3F8;
+  --s-mid:    #9EC5D9;
+  /* Neutrals */
+  --bg:       #F5F8FA;
+  --surface:  #ffffff;
+  --ink:      #0D1B24;
+  --ink-muted:#5A6E7A;
+  --border:   #D8E8EF;
+  --shadow:   0 4px 28px rgba(59,117,151,0.1);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;overflow-x:hidden}
+
+/* NAV */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5%;
+  background:rgba(245,248,250,0.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.nav-logo{
+  font-family:'Sora',sans-serif;font-weight:700;font-size:1.2rem;
+  color:var(--ink);letter-spacing:-.04em;
+  display:flex;align-items:center;gap:9px;
+}
+.logo-mark{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--s);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{display:block}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:.875rem;color:var(--ink-muted);font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--s)}
+.nav-cta{
+  background:var(--s) !important;color:#fff !important;
+  padding:.46rem 1.25rem;border-radius:999px;
+  font-size:.875rem !important;font-weight:500 !important;
+  transition:background .2s !important;
+}
+.nav-cta:hover{background:var(--s-dark) !important}
+
+/* HERO */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:3rem;
+  padding:5rem 5% 5rem;
+  max-width:1200px;margin:0 auto;
+}
+
+/* LEFT */
+.hero-left{display:flex;flex-direction:column;gap:1.5rem}
+
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--s-light);
+  border:1.5px solid var(--s-mid);
+  color:var(--s);
+  font-size:.78rem;font-weight:500;
+  padding:.3rem .9rem;border-radius:999px;
+  width:fit-content;letter-spacing:.02em;
+  animation:fadeUp .5s ease both;
+}
+.badge-dot{
+  width:7px;height:7px;
+  background:var(--p);
+  border-radius:50%;
+  box-shadow:0 0 0 3px var(--p-mid);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--p-mid)}50%{box-shadow:0 0 0 6px var(--p-light)}}
+
+h1{
+  font-family:'Sora',sans-serif;
+  font-size:clamp(2rem,3.8vw,3.1rem);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-.04em;color:var(--ink);
+  animation:fadeUp .5s .1s ease both;
+}
+.hl{
+  position:relative;display:inline-block;
+  color:var(--s);
+}
+.hl::after{
+  content:'';position:absolute;
+  left:0;bottom:-4px;width:100%;height:3px;
+  background:var(--p);border-radius:999px;
+}
+
+.hero-sub{
+  font-size:.98rem;color:var(--ink-muted);
+  line-height:1.75;max-width:400px;
+  animation:fadeUp .5s .2s ease both;
+}
+
+.cta-row{
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  animation:fadeUp .5s .3s ease both;
+}
+
+/* Primary CTA — Mint */
+.btn-primary{
+  background:var(--p);color:var(--ink);
+  padding:.74rem 1.75rem;border-radius:999px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  transition:background .2s,transform .15s;
+  box-shadow:0 4px 16px rgba(93,248,216,.38);
+}
+.btn-primary:hover{background:var(--p-dark);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+
+/* Secondary CTA — Steel Blue */
+.btn-secondary{
+  background:var(--s);color:#fff;
+  padding:.74rem 1.5rem;border-radius:999px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:500;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  transition:background .2s,transform .15s;
+}
+.btn-secondary:hover{background:var(--s-dark);transform:translateY(-1px)}
+
+.social-proof{
+  display:flex;align-items:center;gap:.75rem;
+  animation:fadeUp .5s .4s ease both;
+}
+.avatars{display:flex}
+.avatar{
+  width:30px;height:30px;border-radius:50%;
+  border:2.5px solid var(--bg);
+  margin-left:-8px;font-size:10px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.avatar:first-child{margin-left:0}
+.av1{background:#6366f1}.av2{background:#f43f5e}.av3{background:#f59e0b}.av4{background:#8b5cf6}
+.stars{display:flex;gap:1px;margin-bottom:2px}
+.star{color:var(--p);font-size:13px}
+.proof-text{font-size:.78rem;color:var(--ink-muted);line-height:1.45}
+.proof-text strong{color:var(--ink);font-weight:500}
+
+/* RIGHT */
+.hero-right{position:relative;animation:fadeUp .6s .25s ease both}
+
+.glow-wrap{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;height:70%;
+  pointer-events:none;z-index:0;
+}
+.glow-mint{
+  position:absolute;bottom:0;right:10%;
+  width:55%;height:55%;
+  background:radial-gradient(ellipse,rgba(93,248,216,.16) 0%,transparent 70%);
+  border-radius:50%;
+}
+.glow-blue{
+  position:absolute;top:0;left:5%;
+  width:55%;height:55%;
+  background:radial-gradient(ellipse,rgba(59,117,151,.12) 0%,transparent 70%);
+  border-radius:50%;
+}
+
+/* Browser frame */
+.product-frame{
+  position:relative;z-index:1;
+  background:var(--surface);
+  border-radius:20px;
+  border:1.5px solid var(--border);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.frame-bar{
+  background:#EEF3F6;
+  padding:.6rem 1rem;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid var(--border);
+}
+.fdot{width:10px;height:10px;border-radius:50%}
+.d-r{background:#ff5f57}.d-y{background:#febc2e}.d-g{background:#28c840}
+.frame-url{
+  flex:1;background:var(--surface);border-radius:6px;
+  height:22px;display:flex;align-items:center;
+  padding:0 10px;font-size:10.5px;color:var(--ink-muted);
+  border:1px solid var(--border);
+}
+.frame-body{display:flex;height:330px}
+
+/* Sidebar */
+.sidebar{
+  width:54px;background:#EBF2F6;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  align-items:center;padding:14px 0;gap:8px;
+}
+.sb-logo{
+  width:30px;height:30px;border-radius:8px;
+  background:var(--s);
+  display:flex;align-items:center;justify-content:center;margin-bottom:8px;
+}
+.sb-item{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-muted);cursor:pointer;transition:background .2s,color .2s;
+}
+.sb-item.active{background:var(--s-light);color:var(--s)}
+.sb-item:hover{background:var(--s-light);color:var(--s)}
+
+/* Dashboard content */
+.dash-content{
+  flex:1;padding:14px;
+  display:flex;flex-direction:column;gap:10px;overflow:hidden;
+}
+.dash-header{display:flex;align-items:center;justify-content:space-between}
+.dash-title{font-family:'Sora',sans-serif;font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.dash-date{font-size:10px;color:var(--ink-muted)}
+
+/* Stats */
+.stat-row{display:flex;gap:8px}
+.stat-card{flex:1;background:var(--bg);border-radius:10px;padding:9px 11px;border:1px solid var(--border)}
+.stat-label{font-size:9.5px;color:var(--ink-muted);margin-bottom:1px}
+.stat-value{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.stat-change{font-size:9.5px;font-weight:500}
+.ch-mint{color:var(--p-deep)}
+.ch-blue{color:var(--s)}
+
+/* Chart */
+.chart-wrap{
+  background:var(--bg);border-radius:10px;
+  border:1px solid var(--border);
+  padding:10px 12px;flex:1;
+}
+.chart-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chart-title{font-size:9.5px;color:var(--ink-muted)}
+.chart-val{font-family:'Sora',sans-serif;font-size:13px;font-weight:700;color:var(--s);letter-spacing:-.03em}
+.bars{display:flex;align-items:flex-end;gap:5px;height:70px}
+.bar-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.bar{width:100%;border-radius:4px 4px 0 0;background:var(--s-light);border:1px solid var(--s-mid)}
+.bar.hi{background:var(--p);border-color:var(--p-dark)}
+.bar.md{background:var(--s);border-color:var(--s-dark)}
+.bar-tick{font-size:8.5px;color:var(--ink-muted)}
+
+/* Tasks */
+.task-wrap{background:var(--bg);border-radius:10px;border:1px solid var(--border);padding:10px 12px}
+.task-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.task-hdr-label{font-size:9.5px;font-weight:600;color:var(--ink)}
+.task-hdr-count{font-size:9px;background:var(--s-light);color:var(--s);padding:2px 7px;border-radius:999px;font-weight:500}
+.task-row{display:flex;align-items:center;gap:7px;padding:4px 0;border-bottom:1px solid var(--border)}
+.task-row:last-child{border-bottom:none}
+.task-check{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.task-check.done{background:var(--p);border-color:var(--p-dark)}
+.tick{width:6px;height:4px;border-left:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(-45deg) translateY(-1px)}
+.task-text{font-size:10px;color:var(--ink);flex:1}
+.task-text.done{text-decoration:line-through;color:var(--ink-muted)}
+.tag{font-size:9px;padding:2px 7px;border-radius:999px;font-weight:500;white-space:nowrap}
+.t-done{background:var(--p-light);color:var(--p-deep)}
+.t-prog{background:var(--s-light);color:var(--s)}
+.t-rev{background:#fff4e6;color:#b45309}
+
+/* Floating cards */
+.fc1{
+  position:absolute;bottom:-16px;left:-22px;z-index:10;
+  background:var(--surface);border-radius:14px;
+  border:1.5px solid var(--border);box-shadow:var(--shadow);
+  padding:10px 14px;display:flex;align-items:center;gap:10px;
+  min-width:168px;
+  animation:floatY 4s 1s ease-in-out infinite;
+}
+.fc-icon{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--p-light);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.fc-label{font-size:9.5px;color:var(--ink-muted)}
+.fc-val{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;color:var(--p-deep);letter-spacing:-.03em}
+
+.fc2{
+  position:absolute;top:14px;right:-20px;z-index:10;
+  background:var(--s);border-radius:14px;
+  border:1.5px solid var(--s-dark);box-shadow:var(--shadow);
+  padding:10px 14px;
+  animation:floatY 4s 1.6s ease-in-out infinite;
+}
+.fc2-title{font-size:9.5px;color:rgba(255,255,255,.7);margin-bottom:5px}
+.chip-row{display:flex;gap:4px}
+.chip{
+  font-size:9px;padding:3px 8px;border-radius:999px;font-weight:500;
+  background:rgba(255,255,255,.18);color:#fff;
+  border:1px solid rgba(255,255,255,.3);
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;padding:3rem 5%}
+  .stat-row{flex-direction:column;gap:10px}
+  .dash-content{overflow-y:auto}
+  
+  /* Make floating cards static instead of hidden so revenue growth is visible */
+  .fc1, .fc2 {
+    position: static;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 1rem;
+    animation: none;
+    box-shadow: none;
+    border: 1px solid var(--border);
+  }
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    Flowly
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Product</a></li>
+    <li><a href="#">Solutions</a></li>
+    <li><a href="#">Pricing</a></li>
+    <li><a href="#">Docs</a></li>
+    <li><a href="#" class="nav-cta">Get started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <!-- LEFT -->
+  <div class="hero-left">
+    <div class="badge"><span class="badge-dot"></span> Now with AI-powered insights</div>
+
+    <h1>
+      Ship faster.<br/>
+      Collaborate <span class="hl">smarter.</span><br/>
+      Scale with ease.
+    </h1>
+
+    <p class="hero-sub">
+      Flowly brings your team's work into one unified workspace — tasks, docs, and analytics — so you can focus on building what matters most.
+    </p>
+
+    <div class="cta-row">
+      <button class="btn-primary">
+        Start for free
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="#0D1B24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn-secondary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="#fff" stroke="none"/></svg>
+        Watch demo
+      </button>
+    </div>
+
+    <div class="social-proof">
+      <div class="avatars">
+        <div class="avatar av1">JK</div>
+        <div class="avatar av2">MS</div>
+        <div class="avatar av3">AL</div>
+        <div class="avatar av4">NP</div>
+      </div>
+      <div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <div class="proof-text"><strong>12,000+ teams</strong> already using Flowly</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hero-right">
+    <div class="glow-wrap">
+      <div class="glow-mint"></div>
+      <div class="glow-blue"></div>
+    </div>
+
+    <!-- Floating card 1 — Mint -->
+    <div class="fc1">
+      <div class="fc-icon">📈</div>
+      <div>
+        <div class="fc-label">Revenue this month</div>
+        <div class="fc-val">+24.6%</div>
+      </div>
+    </div>
+
+    <!-- Floating card 2 — Blue -->
+    <div class="fc2">
+      <div class="fc2-title">Integrations active</div>
+      <div class="chip-row">
+        <span class="chip">Slack</span>
+        <span class="chip">GitHub</span>
+        <span class="chip">Notion</span>
+      </div>
+    </div>
+
+    <div class="product-frame">
+      <div class="frame-bar">
+        <div class="fdot d-r"></div><div class="fdot d-y"></div><div class="fdot d-g"></div>
+        <div class="frame-url">app.flowly.io/dashboard</div>
+      </div>
+
+      <div class="frame-body">
+        <!-- Sidebar -->
+        <div class="sidebar">
+          <div class="sb-logo">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="sb-item active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <div class="sb-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          </div>
+          <div class="sb-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <div class="sb-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="dash-content">
+          <div class="dash-header">
+            <div class="dash-title">Dashboard</div>
+            <div class="dash-date">May 2026</div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-label">Tasks done</div>
+              <div class="stat-value">142</div>
+              <div class="stat-change ch-mint">↑ 18% this week</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Projects</div>
+              <div class="stat-value">9</div>
+              <div class="stat-change ch-blue">↑ 3 new</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Members</div>
+              <div class="stat-value">24</div>
+              <div class="stat-change ch-mint">↑ 2 joined</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-top">
+              <div class="chart-title">Weekly output</div>
+              <div class="chart-val">↑ 32%</div>
+            </div>
+            <div class="bars">
+              <div class="bar-wrap"><div class="bar" style="height:34px"></div><span class="bar-tick">M</span></div>
+              <div class="bar-wrap"><div class="bar md" style="height:50px"></div><span class="bar-tick">T</span></div>
+              <div class="bar-wrap"><div class="bar hi" style="height:66px"></div><span class="bar-tick">W</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:44px"></div><span class="bar-tick">T</span></div>
+              <div class="bar-wrap"><div class="bar hi" style="height:56px"></div><span class="bar-tick">F</span></div>
+              <div class="bar-wrap"><div class="bar md" style="height:38px"></div><span class="bar-tick">S</span></div>
+              <div class="bar-wrap"><div class="bar" style="height:18px"></div><span class="bar-tick">S</span></div>
+            </div>
+          </div>
+
+          <div class="task-wrap">
+            <div class="task-hdr">
+              <div class="task-hdr-label">Tasks</div>
+              <div class="task-hdr-count">4 total</div>
+            </div>
+            <div class="task-row">
+              <div class="task-check done"><div class="tick"></div></div>
+              <span class="task-text done">Finalize Q3 design system</span>
+              <span class="tag t-done">Done</span>
+            </div>
+            <div class="task-row">
+              <div class="task-check done"><div class="tick"></div></div>
+              <span class="task-text done">API integration review</span>
+              <span class="tag t-done">Done</span>
+            </div>
+            <div class="task-row">
+              <div class="task-check"></div>
+              <span class="task-text">Launch beta onboarding flow</span>
+              <span class="tag t-prog">In progress</span>
+            </div>
+            <div class="task-row">
+              <div class="task-check"></div>
+              <span class="task-text">Write docs for v2 endpoints</span>
+              <span class="tag t-rev">Review</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
